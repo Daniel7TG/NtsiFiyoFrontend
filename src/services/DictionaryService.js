@@ -123,7 +123,6 @@ class DictionaryService {
         const response = await fetch(`${apiConfig.baseUrl}/api/dictionary/word/media`, {
             method: 'POST',
             headers: {
-                ...apiConfig.ngrokHeaders,
                 ...(token && { 'Authorization': `Bearer ${token}` })
                 // No Content-Type: el navegador lo pone automáticamente con el boundary correcto
             },

@@ -24,7 +24,7 @@ class UserService {
         try {
             const response = await fetch(`${apiConfig.baseUrl}${path}`, {
                 method,
-                headers: { 'Content-Type': 'application/json', ...apiConfig.ngrokHeaders, Authorization: `Bearer ${token}` },
+                headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
                 signal: controller.signal,
                 keepalive: true,
             });

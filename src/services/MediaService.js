@@ -61,7 +61,6 @@ const MediaService = {
         const response = await fetch(`${apiConfig.baseUrl}/api/media`, {
             method: 'POST',
             headers: {
-                ...apiConfig.ngrokHeaders,
                 ...(token && { 'Authorization': `Bearer ${token}` })
             },
             body: formData

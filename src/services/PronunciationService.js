@@ -92,7 +92,6 @@ class PronunciationService {
                 {
                     method: 'POST',
                     headers: {
-                        ...apiConfig.ngrokHeaders,
                         ...(token && { 'Authorization': `Bearer ${token}` })
                         // Sin Content-Type: el navegador pone el boundary del multipart
                     },

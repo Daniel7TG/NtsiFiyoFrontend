@@ -1,22 +1,10 @@
 // client/src/services/apiConfig.js
 // Configuración central del API
 
-const API_BASE_URL = process.env.REACT_APP_API_URL || 'https://bottom-scenic-outcast.ngrok-free.dev';
-
-// TEMPORAL: mientras el backend se sirva desde un túnel ngrok gratuito, éste
-// devuelve una página HTML de advertencia en lugar de la respuesta real.
-// El header `ngrok-skip-browser-warning` (cualquier valor) la omite.
-// Eliminar cuando el backend deje de estar detrás de ngrok.
-const NGROK_HEADERS = { 'ngrok-skip-browser-warning': 'true' };
-
-/** ¿La URL apunta al backend configurado? (para no romper CORS en hosts externos) */
-const isApiUrl = (url) => typeof url === 'string' && url.startsWith(API_BASE_URL);
+const API_BASE_URL = process.env.REACT_APP_API_URL || 'https://api.ntsifiyo.com';
 
 const apiConfig = {
     baseUrl: API_BASE_URL,
-
-    /** Headers temporales de ngrok, para peticiones que no usan getHeaders() */
-    ngrokHeaders: NGROK_HEADERS,
 
     /**
      * Obtiene los headers para las peticiones
@@ -26,23 +14,14 @@ const apiConfig = {
         const token = localStorage.getItem('authToken');
         return {
             'Content-Type': 'application/json',
-            ...NGROK_HEADERS,
             ...(token && { 'Authorization': `Bearer ${token}` })
         };
     },
 
     /**
-     * fetch para recursos sueltos (imágenes, audio) que añade los headers de
-     * ngrok sólo cuando la URL apunta al backend, evitando preflights CORS
-     * innecesarios contra hosts externos.
+     * fetch para recursos sueltos (imágenes, audio)
      */
-    fetchAsset: (url, options = {}) => fetch(url, {
-        ...options,
-        headers: {
-            ...(isApiUrl(url) ? NGROK_HEADERS : {}),
-            ...options.headers
-        }
-    }),
+    fetchAsset: (url, options = {}) => fetch(url, options),
 
     /**
      * Maneja la respuesta del servidor
